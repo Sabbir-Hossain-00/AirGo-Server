@@ -64,6 +64,7 @@ app.get("/api/popular-destinations", async (req, res) => {
     return res.status(400).json({ error: "Missing originCityCode or period" });
   }
 
+  
   try {
     const token = await getAccessToken();
     const url = `https://test.api.amadeus.com/v1/travel/analytics/air-traffic/traveled?originCityCode=${originCityCode}&period=${period}`;
